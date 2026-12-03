@@ -1,6 +1,15 @@
-
 const form = document.getElementById("LoginForm");
 const message = document.getElementById("loginMessage");
+
+async function loadCsrfToken() {
+    try {
+        const response = await fetch("token.php", { cache: "no-store" });
+        const data = await response.json();
+        document.getElementById("csrfToken").value = data.csrf_token || "";
+    } catch (error) {
+        console.error(error);
+    }
+}
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -11,14 +20,18 @@ form.addEventListener("submit", async function(event) {
 
     message.textContent = "";
     message.style.color = "#c0392b";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("passwordError").textContent = "";
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        emailError.textContent = "Please enter a valid email address.";
+        document.getElementById("emailError").textContent =
+            "Please enter a valid email address.";
         return;
     }
 
     if (!password) {
-        passwordError.textContent = "Please enter your password.";
+        document.getElementById("passwordError").textContent =
+            "Please enter your password.";
         return;
     }
 
@@ -26,6 +39,10 @@ form.addEventListener("submit", async function(event) {
     button.textContent = "Signing In...";
 
     try {
+        if (!document.getElementById("csrfToken").value) {
+            await loadCsrfToken();
+        }
+
         const response = await fetch("login.php", {
             method: "POST",
             body: new FormData(form)
@@ -34,15 +51,16 @@ form.addEventListener("submit", async function(event) {
         const result = await response.json();
 
         message.textContent = result.message;
-        message.style.color = result.success ? "#c0392b" : "red";
+        message.style.color = result.success ? "#2e7d32" : "red";
 
         if (result.success) {
             form.reset();
+            window.location.href = result.redirect || "login.html";
         }
 
     } catch (error) {
-        loginMessageMessage.textContent = "Unable to login. Please try again.";
-        loginMessage.style.color = "red";
+        message.textContent = "Unable to login. Please try again.";
+        message.style.color = "red";
         console.error(error);
 
     } finally {
@@ -50,3 +68,5 @@ form.addEventListener("submit", async function(event) {
         button.textContent = "Sign In to ANI Care ♥";
     }
 });
+
+loadCsrfToken();

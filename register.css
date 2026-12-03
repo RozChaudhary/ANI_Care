@@ -135,24 +135,46 @@ a{
      margin: 10px 0;
 }
 
+.provider-fields{
+    border: 1px solid #e0d6d0;
+    border-radius: 12px;
+    background: #fffaf7;
+    padding: 16px 18px 18px;
+    margin-top: 16px;
+}
+
+.provider-fields legend{
+    font-size: 14px;
+    font-weight: bold;
+    color: #a74328;
+    padding: 0 8px;
+}
+
+.provider-fields[hidden]{
+    display: none;
+}
+
 
 @media(max-width:650px){
-    .contianer{
-        grid-template-columns:1fr;
+    body{
+        padding: 16px;
+    }
+
+    .container{
+        grid-template-columns: 1fr;
     }
 
     .left{
-        padding:20px;
-
-
+        padding: 20px;
     }
 
     .left img{
-        height:160px;
+        height: 180px;
     }
 
-    .right{
-        padding:25px 20px;
+    .right,
+    .container-single .right{
+        padding: 28px 22px;
     }
 }
 

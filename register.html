@@ -34,6 +34,8 @@
             </p>
 
             <form id="registerForm" action="register.php" method="POST" novalidate>
+                <input type="hidden" id="csrfToken" name="csrf_token" value="">
+
                 <label for="full_name">Full Name</label>
                 <input type="text" id="full_name" name="full_name"
                        placeholder="Enter your full name" required>
@@ -59,10 +61,66 @@
                 <label for="role">Account Type</label>
                 <select id="role" name="role" required>
                     <option value="" disabled selected>Choose account type</option>
-                    <option value="citizen">Citizen</option>
+                    <option value="reporter">Reporter</option>
                     <option value="provider">Rescue Provider</option>
                 </select>
                 <small class="error" id="roleError"></small>
+
+                <fieldset id="providerFields" class="provider-fields" hidden>
+                    <legend>Rescue Provider Details</legend>
+
+                    <label for="organization_name">Organization Name</label>
+                    <input type="text" id="organization_name" name="organization_name"
+                           placeholder="e.g. Happy Paws Shelter" maxlength="150">
+                    <small class="error" id="organizationError"></small>
+
+                    <label for="provider_role">Provider Role</label>
+                    <select id="provider_role" name="provider_role">
+                        <option value="">Select role</option>
+                        <option value="vet">Veterinarian</option>
+                        <option value="shelter">Shelter</option>
+                        <option value="rescue">Rescue Team</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <small class="error" id="providerRoleError"></small>
+
+                    <label for="animal_type">Animal Type</label>
+                    <select id="animal_type" name="animal_type">
+                        <option value="">Select animal type</option>
+                        <option value="dogs">Dogs</option>
+                        <option value="cats">Cats</option>
+                        <option value="birds">Birds</option>
+                        <option value="small_mammals">Small mammals</option>
+                        <option value="others">Others</option>
+                    </select>
+                    <small class="error" id="animalTypeError"></small>
+
+                    <label for="service_area">Service Area</label>
+                    <input type="text" id="service_area" name="service_area"
+                           placeholder="e.g. North District, Kathmandu" maxlength="150">
+                    <small class="error" id="serviceAreaError"></small>
+
+                    <label for="emergency_support">Emergency Support</label>
+                    <select id="emergency_support" name="emergency_support">
+                        <option value="">Select option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                    <small class="error" id="emergencyError"></small>
+
+                    <label for="contact">Contact Number</label>
+                    <input type="text" id="contact" name="contact"
+                           placeholder="e.g. +977 98XXXXXXXX" inputmode="tel" maxlength="50">
+                    <small class="error" id="contactError"></small>
+
+                    <label for="transportation">Transportation</label>
+                    <select id="transportation" name="transportation">
+                        <option value="">Select option</option>
+                        <option value="available">Available</option>
+                        <option value="not_available">Not available</option>
+                    </select>
+                    <small class="error" id="transportationError"></small>
+                </fieldset>
 
                 <p id="formMessage" role="status" aria-live="polite"></p>
 

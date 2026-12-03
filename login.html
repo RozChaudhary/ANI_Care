@@ -27,6 +27,7 @@
         <p class="subtitle">Sign in to report animals in need, follow rescue cases,and help connect animals with care.</p>
 
         <form id="LoginForm" action="login.php" method="POST" novalidate>
+        <input type="hidden" id="csrfToken" name="csrf_token" value="">
         <label for="email">Email Address</label>
         <input type="email" id="email" name="email" placeholder="hello@gmail.com" autocomplete="email" required>
         <small class="error" id="emailError"></small>

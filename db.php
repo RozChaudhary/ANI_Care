@@ -1,6 +1,6 @@
 
 <?php
-$host = "localhost";
+$host = "localhost;port=3307";
 $dbname = "ani_care";
 $username = "root";
 $password = "";

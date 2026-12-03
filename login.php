@@ -1,10 +1,13 @@
-
 <?php
-session_start();
-
-header("Content-Type: application/json");
+declare(strict_types=1);
 
 require "db.php";
+require "auth.php";
+
+auth_start_session();
+
+header("Content-Type: application/json; charset=UTF-8");
+header("Cache-Control: no-store");
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -12,6 +15,17 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     echo json_encode([
         "success" => false,
         "message" => "Invalid request."
+    ]);
+
+    exit;
+}
+
+if (!csrf_verify($_POST["csrf_token"] ?? null)) {
+    http_response_code(403);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Your session expired. Please refresh the page and try again."
     ]);
 
     exit;
@@ -55,9 +69,14 @@ try {
     $_SESSION["email"] = $user["email"];
     $_SESSION["role"] = $user["role"];
 
+    $redirect = $user["role"] === "provider"
+        ? "provider_dashboard.php"
+        : "reporter_dashboard.php";
+
     echo json_encode([
         "success" => true,
-        "message" => "Login successful. Welcome, " . $user["full_name"] . "."
+        "message" => "Login successful. Welcome, " . $user["full_name"] . ".",
+        "redirect" => $redirect
     ]);
 
     exit;
